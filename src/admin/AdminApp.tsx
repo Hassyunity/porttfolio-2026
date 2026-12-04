@@ -12,7 +12,7 @@ import AdminEditor from './AdminEditor';
 import AgentDashboard from './AgentDashboard';
 import AgentScript from './AgentScript';
 import AlteaPage from './AlteaPage';
-import RayaPage from './RayaPage';
+import RayaWorkspace from './RayaWorkspace';
 
 /** Empêche l'indexation de l'admin par les moteurs de recherche. */
 function useNoIndex() {
@@ -125,7 +125,8 @@ const AdminApp = () => {
         <Route path="agent" element={<AgentDashboard />} />
         <Route path="agent/:id" element={<AgentScript />} />
         <Route path="altea" element={<AlteaPage />} />
-        <Route path="raya" element={<RayaPage />} />
+        <Route path="raya" element={<RayaWorkspace />} />
+        <Route path="raya-workspace" element={<RayaWorkspace />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
     </div>

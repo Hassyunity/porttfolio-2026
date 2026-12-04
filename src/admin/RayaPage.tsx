@@ -7,6 +7,7 @@ import {
   formatMGA,
   listLeads,
   updateLead,
+  createProjectFromLead,
   type LeadInput,
   type LeadStatus,
   type RayaLead,
@@ -105,6 +106,7 @@ const RayaPage: React.FC = () => {
         next_action_at: lead.next_action_at,
         notes: lead.notes,
       });
+      if (status === 'gagné') await createProjectFromLead({ ...lead, status });
     } catch (err) {
       setLeads(previous);
       setError((err as Error).message);

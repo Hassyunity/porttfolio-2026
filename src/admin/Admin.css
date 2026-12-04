@@ -496,12 +496,47 @@
 .raya-column-empty { display: grid; place-items: center; min-height: 110px; border: 1px dashed var(--line); border-radius: 10px; font-size: 0.68rem; color: var(--text-faint); }
 .raya-mobile-stage { display: none; }
 
+/* --- Raya Workspace --- */
+.raya-workspace { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.raya-tabs { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0.55rem var(--gutter); border-bottom: 1px solid var(--line); }
+.raya-tabs button { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.75rem; border-radius: 999px; border: 1px solid transparent; font-size: 0.72rem; color: var(--text-muted); }
+.raya-tabs button:hover { color: var(--text); border-color: var(--line); }
+.raya-tabs button.is-active { border-color: var(--line-strong); background: var(--bg-soft); color: var(--text); }
+.raya-tabs button.is-active svg { color: var(--accent); }
+.raya-workspace-error { margin: 0.6rem var(--gutter) 0; }
+.raya-workspace-container { max-width: 1500px; }
+.raya-dashboard-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+.raya-dashboard-stats article { display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, var(--bg-elevated), var(--bg)); }
+.raya-dashboard-stats article span { display: flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; color: var(--text-muted); }
+.raya-dashboard-stats article span svg { color: var(--accent); }
+.raya-dashboard-stats strong { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.raya-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.raya-overview-grid section { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-elevated); overflow: hidden; }
+.raya-overview-grid section header { display: flex; justify-content: space-between; padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); font-size: 0.78rem; }
+.raya-overview-grid section header span { color: var(--text-faint); }
+.raya-overview-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); font-size: 0.72rem; }
+.raya-overview-row:last-child { border-bottom: 0; }
+.raya-overview-row b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.raya-overview-row span { flex: none; color: var(--text-faint); }
+.raya-simple-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.raya-simple-grid article { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-elevated); }
+.raya-simple-grid article > span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-strong); }
+.raya-simple-grid article h2 { font-size: 0.95rem; }
+.raya-simple-grid article p, .raya-simple-grid article b { font-size: 0.72rem; color: var(--text-muted); }
+.raya-progress { height: 5px; overflow: hidden; border-radius: 999px; background: var(--line); }
+.raya-progress i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.raya-task-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.raya-task-list article { display: grid; grid-template-columns: 80px minmax(0, 1fr) 100px 150px; align-items: center; gap: 0.75rem; padding: 0.85rem 0.25rem; border-bottom: 1px solid var(--line); }
+.raya-task-list h2 { font-size: 0.85rem; }
+.raya-task-list p, .raya-task-list time { font-size: 0.7rem; color: var(--text-muted); }
+.raya-priority { display: inline-flex; width: fit-content; padding: 0.18rem 0.5rem; border-radius: 999px; background: var(--bg-soft); font-size: 0.62rem; text-transform: uppercase; }
+.raya-priority.is-haute, .raya-priority.is-critique { color: #f5b14c; }.raya-priority.is-critique { color: #ff7b83; }
+
 @media (max-width: 860px) {
-  .raya-board { grid-template-columns: repeat(6, minmax(260px, 260px)); }
-  .raya-card-delete { display: block; }
-  .raya-mobile-stage { display: flex; flex-direction: column; gap: 0.25rem; }
-  .raya-mobile-stage span { font-size: 0.58rem; color: var(--text-faint); }
-  .raya-mobile-stage select { width: 100%; padding: 0.45rem 0.55rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 0.68rem; }
+  .raya-dashboard-stats, .raya-overview-grid, .raya-simple-grid { grid-template-columns: minmax(0, 1fr); }
+  .raya-tabs { padding-inline: 0.75rem; }
+  .raya-task-list article { grid-template-columns: 70px minmax(0, 1fr); }
+  .raya-task-list p, .raya-task-list time { grid-column: 2; }
 }
 
 @media (max-width: 860px) {
