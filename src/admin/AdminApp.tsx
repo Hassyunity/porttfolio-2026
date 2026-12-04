@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
-import { Bot, ExternalLink, FileText, LogOut, ShieldAlert, Store } from 'lucide-react';
+import { Bot, ExternalLink, FileText, LogOut, ShieldAlert, Store, Sparkles } from 'lucide-react';
 import '../assets/styles/Blog.css';
 import './Admin.css';
 import { supabase } from '../lib/supabaseClient';
@@ -12,6 +12,7 @@ import AdminEditor from './AdminEditor';
 import AgentDashboard from './AgentDashboard';
 import AgentScript from './AgentScript';
 import AlteaPage from './AlteaPage';
+import RayaPage from './RayaPage';
 
 /** Empêche l'indexation de l'admin par les moteurs de recherche. */
 function useNoIndex() {
@@ -31,7 +32,13 @@ const blogUrl = siteUrl('/blog');
 const AdminApp = () => {
   useNoIndex();
   const { pathname } = useLocation();
-  const section = pathname.startsWith('/admin/agent') ? 'agent' : pathname.startsWith('/admin/altea') ? 'altea' : 'articles';
+  const section = pathname.startsWith('/admin/agent')
+    ? 'agent'
+    : pathname.startsWith('/admin/altea')
+      ? 'altea'
+      : pathname.startsWith('/admin/raya')
+        ? 'raya'
+        : 'articles';
   const navProps = (name: typeof section) => ({ className: section === name ? 'is-active' : '', 'aria-current': section === name ? 'page' as const : undefined });
   // undefined = session en cours de lecture
   const [session, setSession] = useState<Session | null | undefined>(supabase ? undefined : null);
@@ -103,6 +110,7 @@ const AdminApp = () => {
           <Link to="/admin" {...navProps('articles')}><FileText size={14} /> Articles</Link>
           <Link to="/admin/agent" {...navProps('agent')}><Bot size={14} /> Agent IA</Link>
           <Link to="/admin/altea" {...navProps('altea')}><Store size={14} /> Altea</Link>
+          <Link to="/admin/raya" {...navProps('raya')}><Sparkles size={14} /> Raya</Link>
         </nav>
         <div className="admin-top-actions">
           <span className="admin-user">{session.user.email}</span>
@@ -117,6 +125,7 @@ const AdminApp = () => {
         <Route path="agent" element={<AgentDashboard />} />
         <Route path="agent/:id" element={<AgentScript />} />
         <Route path="altea" element={<AlteaPage />} />
+        <Route path="raya" element={<RayaPage />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
     </div>
