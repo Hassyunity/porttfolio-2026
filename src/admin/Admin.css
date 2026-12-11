@@ -532,12 +532,26 @@
 .raya-priority { display: inline-flex; width: fit-content; padding: 0.18rem 0.5rem; border-radius: 999px; background: var(--bg-soft); font-size: 0.62rem; text-transform: uppercase; }
 .raya-priority.is-haute, .raya-priority.is-critique { color: #f5b14c; }.raya-priority.is-critique { color: #ff7b83; }
 
-@media (max-width: 860px) {
-  .raya-dashboard-stats, .raya-overview-grid, .raya-simple-grid { grid-template-columns: minmax(0, 1fr); }
-  .raya-tabs { padding-inline: 0.75rem; }
-  .raya-task-list article { grid-template-columns: 70px minmax(0, 1fr); }
-  .raya-task-list p, .raya-task-list time { grid-column: 2; }
-}
+/* --- Calendrier Planning Raya --- */
+.raya-calendar-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 0.75rem; align-items: start; }
+.raya-calendar-panel { min-width: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg-elevated); }
+.raya-calendar-toolbar { display: flex; align-items: center; gap: 0.6rem; min-height: 58px; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); }
+.raya-calendar-toolbar strong { flex: 1; text-align: center; text-transform: capitalize; font-size: 0.88rem; }
+.raya-calendar-toolbar .icon-btn { width: 34px; height: 34px; }
+.raya-today { margin-left: 0.15rem; }
+.raya-calendar-weekdays, .raya-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.raya-calendar-weekdays { border-bottom: 1px solid var(--line); }
+.raya-calendar-weekdays span { padding: 0.55rem 0.3rem; text-align: center; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
+.raya-calendar-day { position: relative; min-height: clamp(82px, 11vh, 118px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.35rem; background: rgba(255,255,255,0.008); }
+.raya-calendar-day:nth-child(7n) { border-right: 0; }.raya-calendar-day.is-outside { opacity: 0.38; }.raya-calendar-day.is-today { background: var(--accent-soft); }
+.raya-calendar-date { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; font-size: 0.68rem; color: var(--text-muted); }.raya-calendar-day.is-today .raya-calendar-date { background: var(--accent); color: #07100a; }
+.raya-calendar-add { position: absolute; right: 0.35rem; top: 0.35rem; display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid var(--line); border-radius: 50%; opacity: 0; transition: opacity 0.2s; }.raya-calendar-day:hover .raya-calendar-add, .raya-calendar-add:focus-visible { opacity: 1; }
+.raya-calendar-tasks { display: flex; flex-direction: column; gap: 3px; margin-top: 0.25rem; }
+.raya-calendar-task { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.25rem; width: 100%; min-width: 0; padding: 0.28rem 0.35rem; border-left: 2px solid #72a7ff; border-radius: 5px; background: var(--bg-soft); text-align: left; }.raya-calendar-task time { font-size: 0.56rem; color: var(--text-faint); }.raya-calendar-task span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.62rem; }.raya-calendar-task.is-en_cours { border-left-color: #f5b14c; }.raya-calendar-task.is-fait { border-left-color: #3ddc84; opacity: 0.65; }.raya-calendar-task.is-bloquee { border-left-color: #ff7b83; }
+.raya-calendar-form { position: sticky; top: 0.5rem; padding: 0.85rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg-elevated); }.raya-calendar-form form { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.75rem; }.raya-calendar-form select { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; }.raya-calendar-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; }.raya-calendar-form-actions .raya-card-delete { display: inline-flex; align-items: center; gap: 0.35rem; margin-right: auto; color: #ff7b83; }.raya-calendar-form-actions .btn { padding-inline: 0.75rem; }
+
+@media (max-width: 980px) { .raya-calendar-layout { grid-template-columns: minmax(0, 1fr); }.raya-calendar-form { position: relative; top: auto; }.raya-calendar-day { min-height: 74px; }.raya-calendar-task { grid-template-columns: minmax(0, 1fr); }.raya-calendar-task time { display: none; } }
+@media (max-width: 860px) { .raya-calendar-panel { overflow-x: auto; }.raya-calendar-weekdays, .raya-calendar-grid { min-width: 700px; }.raya-today { display: none; } }
 
 @media (max-width: 860px) {
   .admin-publish { flex-wrap: wrap; }

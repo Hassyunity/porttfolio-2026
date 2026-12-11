@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BriefcaseBusiness, CalendarClock, CreditCard, FileText, LayoutDashboard, PiggyBank, RefreshCw, UsersRound } from 'lucide-react';
 import RayaPage from './RayaPage';
+import RayaCalendar from './RayaCalendar';
 import {
   formatMGA,
   listExpenses,
@@ -104,7 +105,12 @@ const RayaWorkspace: React.FC = () => {
                 )}
 
                 {view === 'planning' && (
-                  <><div className="admin-head"><div><p className="eyebrow">Exécution</p><h1 className="admin-title">Planning</h1></div></div><div className="raya-task-list">{tasks.map(item => <article key={item.id}><span className={`raya-priority is-${item.priority}`}>{item.priority}</span><h2>{item.title}</h2><p>{item.status.replace('_', ' ')}</p>{item.due_at && <time>{new Date(item.due_at).toLocaleString('fr-FR')}</time>}</article>)}</div></>
+                  <>
+                    <div className="admin-head">
+                      <div><p className="eyebrow">Exécution</p><h1 className="admin-title">Planning</h1></div>
+                    </div>
+                    <RayaCalendar tasks={tasks} onChanged={() => void refresh()} />
+                  </>
                 )}
 
                 {view === 'abonnements' && (

@@ -139,3 +139,22 @@ export async function createExpenseRow(input: Partial<RayaExpense>) {
   const { error } = await supabase.from('raya_expenses').insert(input);
   if (error) throw new Error(error.message);
 }
+export async function createTask(input: Partial<RayaTask>) {
+  if (!supabase) throw new Error('Supabase indisponible');
+  const { data, error } = await supabase.from('raya_tasks').insert(input).select('*').single();
+  if (error) throw new Error(error.message);
+  return data as RayaTask;
+}
+
+export async function updateTask(id: number, input: Partial<RayaTask>) {
+  if (!supabase) throw new Error('Supabase indisponible');
+  const { data, error } = await supabase.from('raya_tasks').update(input).eq('id', id).select('*').single();
+  if (error) throw new Error(error.message);
+  return data as RayaTask;
+}
+
+export async function deleteTask(id: number) {
+  if (!supabase) throw new Error('Supabase indisponible');
+  const { error } = await supabase.from('raya_tasks').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+}
