@@ -5,9 +5,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import { findSiteByHost, findSiteBySlug } from './altea/registry';
 
-const Projects = lazy(() => import('./pages/Projects'));
 const About = lazy(() => import('./pages/About'));
-const Skills = lazy(() => import('./pages/Skills'));
 const Experience = lazy(() => import('./pages/Experience'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Reviews = lazy(() => import('./pages/Reviews'));
@@ -26,9 +24,8 @@ const Site = () => (
     <Suspense fallback={loading}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/projets" element={<Projects />} />
         <Route path="/profil" element={<About />} />
-        <Route path="/services" element={<Skills />} />
+        <Route path="/services" element={<Navigate to="/#services" replace />} />
         <Route path="/expertises" element={<Navigate to="/services" replace />} />
         <Route path="/parcours" element={<Experience />} />
         <Route path="/avis" element={<Reviews />} />
@@ -37,6 +34,7 @@ const Site = () => (
         <Route path="/album" element={<Album />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/blogs" element={<Navigate to="/blog" replace />} />
+        <Route path="/projets" element={<Navigate to="/#work" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>

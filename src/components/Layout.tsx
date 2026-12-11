@@ -10,11 +10,17 @@ import '../assets/styles/NavResponsive.css';
 import cvPath from '../assets/fichier/cv_fr.pdf';
 import logo from '../assets/images/logo.png';
 import { PAGES } from '../data/portfolio';
-import ChatWidget from './ChatWidget';
-import WhatsAppButton from './WhatsAppButton';
 import MobileNav from './MobileNav';
 
 const CV_NAME = 'CV_Hassy_Tsihoarana.pdf';
+
+const PUBLIC_NAV = [
+  { path: '/', label: 'Home' },
+  { path: '/services', label: 'Services' },
+  { path: '/projets', label: 'Portfolio' },
+  { path: '/profil', label: 'About' },
+  { path: '/contact', label: 'Contact' },
+];
 
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
@@ -57,10 +63,15 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         </Link>
 
         {/* Liens horizontaux : masqués sous 1024px, le tiroir MobileNav prend le relais */}
+        {/* Navigation publique : uniquement les sections du nouveau portfolio. */}
         <nav id="main-navigation" className="menu nav-desktop-links" aria-label="Navigation principale">
-          {PAGES.slice(1).map((page, i) => (
-            <NavLink key={page.path} to={page.path} className="menu-link">
-              <span className="menu-index" aria-hidden="true">0{i + 1}</span>
+          {PUBLIC_NAV.map((page) => (
+            <NavLink
+              key={page.path}
+              to={page.path}
+              end={page.path === '/'}
+              className="menu-link"
+            >
               {page.label}
             </NavLink>
           ))}
@@ -101,9 +112,6 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           </Link>
         ) : <span />}
       </footer>
-
-      <WhatsAppButton />
-      <ChatWidget />
     </div>
   );
 };

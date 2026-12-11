@@ -2,9 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, TouchEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ArrowDownToLine, MessageCircle } from 'lucide-react';
-// Adaptez ce chemin à l'emplacement de votre fichier de données
-import { PAGES, EMAIL, WHATSAPP_NUMBER } from '../data/portfolio';
+import { ArrowDownToLine } from 'lucide-react';
+
+const PUBLIC_NAV = [
+  { path: '/', label: 'Home' },
+  { path: '/services', label: 'Services' },
+  { path: '/projets', label: 'Portfolio' },
+  { path: '/profil', label: 'About' },
+  { path: '/contact', label: 'Contact' },
+];
 
 const DESKTOP_QUERY = '(min-width: 1025px)';
 const CLOSE_DISTANCE = 90; // px de glissement vers la droite pour fermer
@@ -144,7 +150,7 @@ export default function MobileNav({ brand = 'Hassy Tsihoarana', cvHref, cvName }
         </div>
 
         <nav className="mnav-links" aria-label="Pages du site">
-          {PAGES.map((page, i) => (
+          {PUBLIC_NAV.map((page, i) => (
             <div className="mnav-item" style={{ '--i': i + 1 } as CSSProperties} key={page.path}>
               <NavLink
                 to={page.path}
@@ -153,31 +159,18 @@ export default function MobileNav({ brand = 'Hassy Tsihoarana', cvHref, cvName }
                 onClick={close}
               >
                 <span>{page.label}</span>
-                {page.path === '/services' && <small>Sites vitrines et dynamiques</small>}
               </NavLink>
             </div>
           ))}
         </nav>
 
-        <div className="mnav-foot" style={{ '--i': PAGES.length + 1 } as CSSProperties}>
-          <a
-            className="mnav-cta"
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle size={18} aria-hidden="true" />
-            Écrire sur WhatsApp
-          </a>
+        <div className="mnav-foot" style={{ '--i': PUBLIC_NAV.length + 1 } as CSSProperties}>
           {cvHref && (
             <a className="mnav-cv" href={cvHref} download={cvName} onClick={close}>
               <ArrowDownToLine size={16} aria-hidden="true" />
               Télécharger le CV
             </a>
           )}
-          <a className="mnav-mail" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
         </div>
       </aside>
     </div>
