@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Send, Volume2, VolumeX } from 'lucide-react';
 import '../assets/styles/ChatWidget.css';
 import { knowledgeBase, findTopic, FALLBACK_ANSWER, type KnowledgeTopic } from '../data/hassyKnowledge';
@@ -87,7 +88,7 @@ const ChatWidget: React.FC = () => {
     setInput('');
   };
 
-  return (
+  return createPortal(
     <div className="chat-widget">
       {isOpen && (
         <div className="chat-panel">
@@ -172,8 +173,10 @@ const ChatWidget: React.FC = () => {
         aria-label={isOpen ? 'Fermer le chat' : 'Ouvrir le chat avec Altea'}
       >
         {isOpen ? <X size={24} /> : <img src="/back.jpg" alt="" className="chat-toggle-avatar" />}
+        {!isOpen && <span className="chat-toggle-label">Altea</span>}
       </button>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

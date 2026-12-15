@@ -11,25 +11,67 @@
 
 /* --- Bouton d'ouverture --- */
 .chat-toggle {
+  position: relative;
+  z-index: 1;
   order: 2;
-  width: 54px;
+  width: auto;
+  min-width: 54px;
   height: 54px;
-  padding: 0;
-  border-radius: 50%;
+  padding: 0 16px 0 0;
+  border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--bg-elevated);
   color: var(--text);
-  display: grid;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
   cursor: pointer;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
   transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+  animation: chat-toggle-float 3.2s ease-in-out infinite;
+}
+
+.chat-toggle::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: -5px;
+  border: 1px solid rgba(56, 255, 122, .48);
+  border-radius: 999px;
+  animation: chat-toggle-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.chat-toggle-label {
+  position: relative;
+  z-index: 1;
+  color: #f4fff6;
+  font: 600 .72rem/1 var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .chat-toggle:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.05);
   border-color: var(--accent);
+  animation-play-state: paused;
+}
+
+.chat-toggle:hover .chat-toggle-label,
+.chat-toggle:focus-visible .chat-toggle-label {
+  color: var(--accent-strong);
+}
+
+.chat-toggle-open::before {
+  display: none;
+}
+.chat-toggle-open {
+  width: 54px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
 }
 
 .chat-toggle-open {
@@ -38,9 +80,23 @@
 }
 
 .chat-toggle-avatar {
-  width: 100%;
-  height: 100%;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   object-fit: cover;
+}
+
+@keyframes chat-toggle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes chat-toggle-pulse {
+  0% { opacity: .7; transform: scale(.92); }
+  75%, 100% { opacity: 0; transform: scale(1.28); }
 }
 
 /* --- Bulle de salutation --- */
@@ -306,8 +362,21 @@
   }
 
   .chat-toggle {
-    width: 50px;
+    min-width: 50px;
     height: 50px;
+    padding-right: 14px;
+  }
+
+  .chat-toggle-avatar {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .chat-toggle-open {
+    width: 50px;
+    min-width: 50px;
+    padding: 0;
   }
 
   .chat-panel {
@@ -317,5 +386,16 @@
 
   .chat-greeting {
     max-width: calc(100vw - 96px);
+  }
+
+  .chat-toggle-label {
+    font-size: .68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-toggle,
+  .chat-toggle::before {
+    animation: none;
   }
 }

@@ -6,6 +6,7 @@ import '../assets/styles/Layout.css';
 import logo from '../assets/images/logo.png';
 import { PAGES } from '../data/portfolio';
 import MobileNav from './MobileNav';
+import ChatWidget from './ChatWidget';
 
 const CV_NAME = 'CV_Hassy_Tsihoarana.pdf';
 
@@ -111,6 +112,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           </Link>
         ) : <span />}
       </footer>
+
+      <ChatWidget />
     </div>
   );
 };
