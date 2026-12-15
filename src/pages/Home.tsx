@@ -15,7 +15,7 @@ import make from "../assets/images/skills/auto.png";
 import docker from "../assets/images/skills/docker.png";
 import app from "../assets/images/skills/app.jpeg";
 import ia from "../assets/images/skills/ia.png";
-import panoImg from '../assets/images/virtuel.jpg'; // photo équirectangulaire 2:1
+import panoImg from '../assets/images/virtuel-360.webp'; // panorama équirectangulaire optimisé 2:1
 import PanoViewer from '../components/PanoViewer';
 import { PROJECTS, SERVICES, formatPrice, } from '../data/portfolio';
 
@@ -134,26 +134,42 @@ const Home = () => {
             : formatPrice(mainPlans[0] ?? { price: null });
           const is360 = /360/.test(service.name);
           return (
-            <article className="service-card" key={service.name}>
-              <div className="card-top">
-                <strong>{String(index + 1).padStart(2, '0')}. <span>{service.name}</span></strong>
-                <ArrowUpRight size={18} />
-              </div>
-              <p>{service.tagline}</p>
-
+            <article className={`service-card${is360 ? ' service-card-360' : ''}`} key={service.name}>
               {is360 ? (
-                <div className="service-card-image service-card-pano">
-                  <PanoViewer src={panoImg} height="100%" />
-                  <span className="pano-hint">360° · glissez ou scrollez</span>
-                </div>
+                <>
+                  <div className="service-card-360-view" aria-label="Visite panoramique interactive à 360 degrés">
+                    <PanoViewer src={panoImg} height="100%" />
+                  </div>
+                  <div className="service-card-360-shade" aria-hidden="true" />
+                  <div className="service-card-360-content">
+                    <div className="card-top">
+                      <strong>{String(index + 1).padStart(2, '0')}. <span>{service.name}</span></strong>
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </div>
+                    <p>{service.tagline}</p>
+                    <span className="pano-hint">360° · Glissez ou scrollez</span>
+                    <div className="service-card-360-footer">
+                      <span className="service-card-detail">{priceText}</span>
+                      <Link className="service-card-link" to="/contact">
+                        Demander une estimation <ArrowUpRight size={14} />
+                      </Link>
+                    </div>
+                  </div>
+                </>
               ) : (
+                <>
+                  <div className="card-top">
+                    <strong>{String(index + 1).padStart(2, '0')}. <span>{service.name}</span></strong>
+                    <ArrowUpRight size={18} />
+                  </div>
+                  <p>{service.tagline}</p>
                 <img className="service-card-image" src={service.image} alt={service.name} />
+                  <span className="service-card-detail">{priceText}</span>
+                  <Link className="service-card-link" to="/contact">
+                    Demander une estimation <ArrowUpRight size={14} />
+                  </Link>
+                </>
               )}
-
-              <span className="service-card-detail">{priceText}</span>
-              <Link className="service-card-link" to="/contact">
-                Demander une estimation <ArrowUpRight size={14} />
-              </Link>
             </article>
           );
         })}
