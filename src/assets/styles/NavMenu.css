@@ -1,78 +1,169 @@
 /* =========================================================
-   Navbar — autres menus · hover premium
-   « Mes services » est exclu : il garde son style unique
-   (NavAttract.css).
+   NAVBAR PUBLIQUE — style chevrons teal (desktop)
    ========================================================= */
 
-nav a:not([href$="/services"]) {
-  --nm-ease: cubic-bezier(.22, 1, .36, 1);
+:root {
+  --nav-teal: #D72F35;
+  --nav-teal-dark: #0A1625;
+  --nav-teal-light: #0A1624;
+  /* --nav-bar-top: #f6f7f8; */
+  /* --nav-bar-bottom: #0A1625; */
+  --nav-text: #f6f7f8;
+}
+
+.topbar {
   position: relative;
-  isolation: isolate;
-  padding-inline: 1.05rem;
-  border-radius: 999px;
-  transition: color .3s ease, transform .45s var(--nm-ease);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 var(--gutter);
+  border-bottom: 3px solid var(--nav-teal);
+  background: linear-gradient(180deg, #0c1a2b, #08121f);
 }
 
-/* Capsule verre : apparaît en grandissant */
-nav a:not([href$="/services"])::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(56,255,122,.05));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.05);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  transform: scale(.86);
-  transition: opacity .35s ease, transform .5s var(--nm-ease);
-  pointer-events: none;
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex: none;
+  color: inherit;
 }
 
-/* Filet vert qui s'étire depuis le centre */
-nav a:not([href$="/services"])::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 3px;
-  width: 0;
-  height: 1px;
-  border-radius: 1px;
-  background: linear-gradient(90deg, transparent, #38ff7a, transparent);
-  transform: translateX(-50%);
-  transition: width .55s var(--nm-ease), opacity .3s ease;
-  opacity: 0;
-  pointer-events: none;
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(207, 218, 255, .38);
+  border-radius: 50%;
+  object-fit: contain;
+  padding: 4px;
 }
 
-nav a:not([href$="/services"]):hover,
-nav a:not([href$="/services"]):focus-visible {
-  color: #f4fff6;
+.brand-name {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #eef2ff;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  margin-left: 0;
+}
+
+/* ---------- Bouton CV ---------- */
+
+.topbar-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  flex: none;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--nav-teal-light), var(--nav-teal));
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--nav-teal-dark);
+  transition: filter .25s ease, transform .25s ease;
+}
+
+.topbar-cv:hover {
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
-nav a:not([href$="/services"]):hover::before,
-nav a:not([href$="/services"]):focus-visible::before { opacity: 1; transform: scale(1); }
-nav a:not([href$="/services"]):hover::after,
-nav a:not([href$="/services"]):focus-visible::after { width: 44%; opacity: 1; }
 
-nav a:not([href$="/services"]):active { transform: translateY(0) scale(.97); }
-nav a:not([href$="/services"]):focus-visible { outline: 2px solid #38ff7a; outline-offset: 3px; }
+/* ---------- Barre de liens (fond clair) ---------- */
 
-/* Page courante : capsule discrète + filet permanent */
-nav a:not([href$="/services"])[aria-current="page"],
-nav a:not([href$="/services"]).active { color: #f4fff6; }
-nav a:not([href$="/services"])[aria-current="page"]::before,
-nav a:not([href$="/services"]).active::before {
-  opacity: 1;
-  transform: scale(1);
-  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(56,255,122,.09));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(56,255,122,.22);
+.nav-desktop-links {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  margin: 0 auto;
+  padding: 6px 10px;
 }
-nav a:not([href$="/services"])[aria-current="page"]::after,
-nav a:not([href$="/services"]).active::after { width: 44%; opacity: 1; }
+
+/* ---------- Chaque lien = un chevron ---------- */
+
+.nav-desktop-links .menu-link {
+  --arrow: 14px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 26px 8px 30px;
+  margin-left: -8px;
+  color: var(--nav-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-decoration: none;
+  background: transparent;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--arrow)) 0,
+    100% 50%,
+    calc(100% - var(--arrow)) 100%,
+    0 100%,
+    var(--arrow) 50%
+  );
+  transition: color .25s ease, background .25s ease;
+}
+
+.nav-desktop-links .menu-link:first-child {
+  margin-left: 0;
+  padding-left: 22px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--arrow)) 0,
+    100% 50%,
+    calc(100% - var(--arrow)) 100%,
+    0 100%
+  );
+}
+
+/* Anciens effets désactivés */
+.nav-desktop-links .menu-link::before,
+.nav-desktop-links .menu-link::after {
+  content: none;
+}
+
+/* Hover / focus */
+.nav-desktop-links .menu-link:hover,
+.nav-desktop-links .menu-link:focus-visible {
+  color: #fff;
+  background: linear-gradient(180deg, var(--nav-teal-light), var(--nav-teal));
+}
+
+/* Actif */
+.nav-desktop-links .menu-link.active,
+.nav-desktop-links .menu-link[aria-current='page'] {
+  color: #fff;
+  background: linear-gradient(180deg, var(--nav-teal), var(--nav-teal-dark));
+}
+
+.nav-desktop-links .menu-link:focus-visible {
+  outline: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .brand-name { display: none; }
+}
+
+@media (max-width: 860px) {
+  .topbar { padding: 0 20px; }
+  .topbar-actions { margin-left: auto; }
+  .nav-desktop-links { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  nav a:not([href$="/services"]),
-  nav a:not([href$="/services"])::before,
-  nav a:not([href$="/services"])::after { transition: none; }
+  .nav-desktop-links .menu-link,
+  .topbar-cv {
+    transition: none;
+  }
 }

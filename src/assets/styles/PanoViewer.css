@@ -1,0 +1,19 @@
+.service-card-pano {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  height: 220px;            /* adapte à la hauteur de .service-card-image */
+}
+.service-card-pano .pano-viewer { cursor: grab; }
+.service-card-pano .pano-viewer:active { cursor: grabbing; }
+.pano-hint {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(0, 0, 0, .55);
+  border-radius: 999px;
+  pointer-events: none;
+}

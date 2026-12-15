@@ -9,6 +9,8 @@ import babelImg from '../assets/images/babel.png';
 import hmaxImg from '../assets/images/h-max.png';
 import vitrinImg from '../assets/images/vitrin.png';
 import dynamiqueImg from '../assets/images/dynamique.jpg';
+import virtuel from '../assets/images/virtuel.jpg';
+import automationImg from '../assets/images/make.png';
 import frontendArt from '../assets/images/skills/frontend.svg';
 import backendArt from '../assets/images/skills/backend.svg';
 import devopsArt from '../assets/images/skills/devops.svg';
@@ -27,7 +29,7 @@ export const PAGES = [
   { path: '/contact', label: 'Contact' },
 ];
 
-export const EMAIL = 'hassy.kafecode-360.com';
+export const EMAIL = 'hassy@kafecode-360.com';
 export const WHATSAPP_NUMBER = '261385841524';
 
 export interface Project {
@@ -147,10 +149,15 @@ export const CAPABILITIES: Capability[] = [
 
 /* ---------- Mes services · tarifs en ariary MGA ---------- */
 
+/** Libellé affiché quand le tarif dépend du projet */
+export const PRICE_ON_REQUEST = 'À discuter selon projet';
+
 export interface ServicePlan {
   name: string;
-  /** Prix en ariary MGA (nombre brut, formaté à l'affichage) */
-  price: number;
+  /** Prix en ariary MGA (nombre brut, formaté à l'affichage). `null` = tarif à discuter (voir priceLabel) */
+  price: number | null;
+  /** Texte affiché à la place du prix quand `price` est null (défaut : « À discuter selon projet ») */
+  priceLabel?: string;
   description: string;
   items: string[];
   /** Formule mise en avant par défaut */
@@ -169,9 +176,23 @@ export interface ServicePlan {
 export interface ServiceAddon {
   name: string;
   description: string;
-  /** Supplément en ariary MGA */
-  price: number;
+  /** Supplément en ariary MGA. `null` = tarif à discuter (voir priceLabel) */
+  price: number | null;
+  /** Texte affiché à la place du prix quand `price` est null (défaut : « À discuter selon projet ») */
+  priceLabel?: string;
+  /** Option facturée au mois */
+  subscription?: boolean;
   features: string[];
+}
+
+/**
+ * Renvoie le texte de prix à afficher :
+ * - montant formaté en Ar si `price` est renseigné ;
+ * - sinon le libellé (« À discuter selon projet » par défaut).
+ */
+export function formatPrice(item: { price: number | null; priceLabel?: string }): string {
+  if (item.price === null) return item.priceLabel ?? PRICE_ON_REQUEST;
+  return `${item.price.toLocaleString('fr-FR')} Ar`;
 }
 
 export interface ServiceOffer extends Omit<Capability, 'Icon'> {
@@ -260,6 +281,171 @@ export const SERVICES: ServiceOffer[] = [
         description: 'Une visite 360° du lieu intégrée à votre plateforme, avec navigation entre les espaces.',
         price: 490000,
         features: ['Navigation entre les pièces', 'Points d’intérêt et fiches liées', 'Intégrée à votre tableau de bord'],
+      },
+    ],
+  },
+  {
+    name: 'Captation et montage 360°',
+    tagline: 'Capturez vos espaces, faites vivre une expérience immersive.',
+    description: 'Valorisez vos espaces grâce à des prises de vue 360° professionnelles et des montages immersifs qui permettent à vos clients de découvrir vos lieux à distance.',
+    detail: 'Un service complet de captation et de production 360° : prise de vue panoramique, assemblage des images, retouche, intégration de points d’intérêt et création de visites virtuelles interactives adaptées à votre activité.',
+    list: [
+      'Captation photo panoramique 360°',
+      'Assemblage et traitement des images',
+      'Retouche et optimisation visuelle',
+      'Création de visites virtuelles immersives',
+      'Navigation interactive entre les espaces',
+      'Intégration de points d’intérêt personnalisés',
+      'Export et intégration sur votre site web',
+    ],
+    image: virtuel,
+    plans: [
+      {
+        name: 'Starter',
+        price: 800000,
+        description: 'Pour présenter un espace avec une visite virtuelle essentielle.',
+        items: [
+          'Captation jusqu’à 5 scènes 360°',
+          'Assemblage des panoramas',
+          'Retouche des images',
+          'Navigation entre les scènes',
+          'Livraison de la visite virtuelle',
+        ],
+      },
+      {
+        name: 'Business',
+        price: 1400000,
+        popular: true,
+        description: 'Pour valoriser plusieurs espaces avec une expérience immersive complète.',
+        items: [
+          'Captation jusqu’à 12 scènes 360°',
+          'Assemblage et retouche avancée',
+          'Navigation interactive',
+          'Points d’intérêt personnalisés',
+          'Personnalisation graphique',
+          'Optimisation web et mobile',
+        ],
+      },
+      {
+        name: 'Premium',
+        price: 2200000,
+        description: 'Pour une présentation immersive complète et personnalisée.',
+        items: [
+          'Captation jusqu’à 25 scènes 360°',
+          'Traitement et retouche avancés',
+          'Visite virtuelle personnalisée',
+          'Points d’intérêt interactifs',
+          'Intégration de textes et médias',
+          'Identité visuelle personnalisée',
+          'Optimisation et livraison professionnelle',
+        ],
+      },
+    ],
+    addons: [
+      {
+        name: 'Scène 360° supplémentaire',
+        description: 'Ajoutez de nouveaux espaces à votre visite virtuelle.',
+        price: 100000,
+        features: [
+          'Captation supplémentaire',
+          'Assemblage et retouche',
+          'Intégration dans la visite existante',
+        ],
+      },
+      {
+        name: 'Intégration sur site web',
+        description: 'Intégrez votre visite virtuelle directement sur votre site internet.',
+        price: 200000,
+        features: [
+          'Intégration du lecteur 360°',
+          'Adaptation responsive',
+          'Optimisation de l’affichage',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Automatisation des processus',
+    tagline: 'Automatisez vos tâches, concentrez-vous sur l’essentiel.',
+    description: 'Gagnez du temps et améliorez votre productivité grâce à des processus automatisés adaptés à votre activité.',
+    detail: 'Nous concevons des solutions d’automatisation intelligentes permettant de connecter vos outils, synchroniser vos données, automatiser vos tâches répétitives et fluidifier vos opérations quotidiennes.',
+    list: [
+      'Automatisation des tâches répétitives',
+      'Connexion entre applications et API',
+      'Synchronisation automatique des données',
+      'Automatisation des emails et notifications',
+      'Gestion automatisée des demandes clients',
+      'Workflows métier personnalisés',
+      'Intégration de solutions IA',
+    ],
+    image: automationImg,
+    plans: [
+      {
+        name: 'Starter',
+        price: null,
+        priceLabel: PRICE_ON_REQUEST,
+        description: 'Pour automatiser quelques tâches simples du quotidien.',
+        items: [
+          'Automatisation de tâches simples',
+          'Connexion entre applications',
+          'Notifications automatiques',
+          'Configuration et tests',
+        ],
+      },
+      {
+        name: 'Business',
+        price: null,
+        priceLabel: PRICE_ON_REQUEST,
+        popular: true,
+        description: 'Pour optimiser plusieurs processus de votre activité.',
+        items: [
+          'Workflows personnalisés',
+          'Connexion de plusieurs applications',
+          'Synchronisation des données',
+          'Emails et notifications automatiques',
+          'Intégration API',
+          'Documentation et tests',
+        ],
+      },
+      {
+        name: 'Premium',
+        price: null,
+        priceLabel: PRICE_ON_REQUEST,
+        description: 'Pour automatiser des processus métier complexes.',
+        items: [
+          'Architecture d’automatisation avancée',
+          'Intégrations API multiples',
+          'Automatisation des processus métier',
+          'Intégration de fonctionnalités IA',
+          'Gestion des erreurs et surveillance',
+          'Documentation et déploiement',
+        ],
+      },
+    ],
+    addons: [
+      {
+        name: 'Workflow supplémentaire',
+        description: 'Ajoutez un nouveau processus automatisé à votre installation.',
+        price: null,
+        priceLabel: PRICE_ON_REQUEST,
+        features: [
+          'Conception du workflow',
+          'Configuration des déclencheurs',
+          'Tests et validation',
+        ],
+      },
+      {
+        name: 'Maintenance et supervision',
+        description: 'Assurez le bon fonctionnement de vos automatisations.',
+        price: null,
+        priceLabel: PRICE_ON_REQUEST,
+        subscription: true,
+        features: [
+          'Surveillance des workflows',
+          'Correction des erreurs',
+          'Assistance technique',
+          'Optimisation continue',
+        ],
       },
     ],
   },

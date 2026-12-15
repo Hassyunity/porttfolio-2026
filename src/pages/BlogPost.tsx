@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, MessageCircle, X } from 'lucide-react';
 import '../assets/styles/Blog.css';
@@ -19,47 +19,11 @@ const COMMENTS_TABLE = 'comments_blogs_portfolio';
 const NAME_MAX = 100;
 const CONTENT_MAX = 500;
 const COMMENTS_PER_PAGE = 3;
-const GAP = 48;
-
-// Pagine le texte en colonnes de la hauteur disponible, comme une liseuse.
-function useColumnPager(deps: unknown[]) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const flowRef = useRef<HTMLDivElement>(null);
-  const [layout, setLayout] = useState({ pages: 1, step: 0 });
-  const [page, setPage] = useState(0);
-
-  const measure = useCallback(() => {
-    const viewport = viewportRef.current;
-    const flow = flowRef.current;
-    if (!viewport || !flow) return;
-    const width = viewport.clientWidth;
-    const perPage = width > 860 ? 2 : 1;
-    const colWidth = (width - GAP * (perPage - 1)) / perPage;
-    flow.style.setProperty('--col-w', `${colWidth}px`);
-    flow.style.setProperty('--gap', `${GAP}px`);
-    const columns = Math.max(1, Math.round((flow.scrollWidth + GAP) / (colWidth + GAP)));
-    const pages = Math.ceil(columns / perPage);
-    setLayout({ pages, step: width + GAP });
-    setPage(p => Math.min(p, pages - 1));
-  }, []);
-
-  useLayoutEffect(() => {
-    measure();
-    const observer = new ResizeObserver(measure);
-    if (viewportRef.current) observer.observe(viewportRef.current);
-    document.fonts?.ready.then(measure);
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [measure, ...deps]);
-
-  return { viewportRef, flowRef, page, setPage, ...layout };
-}
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams();
   const { posts, loading } = usePublishedPosts();
   const post = posts.find(item => item.slug === slug);
-  const { viewportRef, flowRef, page, setPage, pages, step } = useColumnPager([post?.id]);
 
   const [showComments, setShowComments] = useState(false);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -96,22 +60,6 @@ const BlogPost: React.FC = () => {
   useEffect(() => {
     if (post) fetchComments(post.id);
   }, [post, fetchComments]);
-
-  // Flèches : tournent les pages de l'article ; au bord, la navigation globale prend le relais.
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target?.closest('input, textarea')) return;
-      if (showComments) {
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') event.preventDefault();
-        return;
-      }
-      if (event.key === 'ArrowRight' && page < pages - 1) { event.preventDefault(); setPage(page + 1); }
-      if (event.key === 'ArrowLeft' && page > 0) { event.preventDefault(); setPage(page - 1); }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [page, pages, setPage, showComments]);
 
   useEffect(() => {
     if (!showComments) return;
@@ -156,31 +104,33 @@ const BlogPost: React.FC = () => {
 
   return (
     <section className="page post">
+      <Link to="/blog" className="post-back"><ArrowLeft size={15} /> Tous les articles</Link>
+
       <header className="post-head rise">
-        <Link to="/blog" className="post-back"><ArrowLeft size={15} /> Tous les articles</Link>
-        <p className="kicker">{post.date} · {readingMinutes(post.content)} min de lecture</p>
+        <div className="post-masthead">
+          <span>Journal de l'équipe</span>
+          <span>Technologie <i /> Création <i /> Perspectives</span>
+        </div>
+        <p className="kicker">{post.date} <span aria-hidden="true">·</span> {readingMinutes(post.content)} min de lecture</p>
         <h1 className="post-title">{post.title}</h1>
+        <p className="post-excerpt">{post.excerpt}</p>
+        <div className="post-byline">
+          <span className="post-byline-avatar" aria-hidden="true">HT</span>
+          <span className="post-byline-author"><strong>La rédaction</strong><small>Équipe Hassy Tsihoarana</small></span>
+          <span className="post-byline-rule" aria-hidden="true" />
+          <span className="post-byline-note">Le journal de notre équipe</span>
+        </div>
       </header>
 
-      <div className="post-viewport rise" style={{ '--d': 1 } as React.CSSProperties} ref={viewportRef}>
-        <div className="post-flow prose" ref={flowRef} style={{ transform: `translateX(${-page * step}px)` }}>
-          <p className="post-excerpt">{post.excerpt}</p>
-          <Markdown source={post.content} />
+      <article className="post-article rise" style={{ '--d': 1 } as React.CSSProperties}>
+        <div className="post-content prose"><Markdown source={post.content} /></div>
+        <footer className="post-article-footer">
           <div className="tags post-tags">{post.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
-        </div>
-      </div>
+          <p>Un regard de l'équipe, partagé avec vous.</p>
+        </footer>
+      </article>
 
       <div className="post-controls rise" style={{ '--d': 2 } as React.CSSProperties}>
-        <button type="button" className="icon-btn" onClick={() => setPage(page - 1)} disabled={page === 0} aria-label="Page précédente">
-          <ChevronLeft size={18} />
-        </button>
-        <span className="post-progress" aria-live="polite">
-          Page {page + 1} / {pages}
-          <span className="post-progress-bar" aria-hidden="true"><span style={{ transform: `scaleX(${(page + 1) / pages})` }} /></span>
-        </span>
-        <button type="button" className="icon-btn" onClick={() => setPage(page + 1)} disabled={page >= pages - 1} aria-label="Page suivante">
-          <ChevronRight size={18} />
-        </button>
         <button type="button" className="btn btn-ghost post-comments-btn" onClick={() => setShowComments(true)}>
           <MessageCircle size={15} /> Commentaires ({comments.length})
         </button>

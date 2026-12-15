@@ -1,4 +1,7 @@
-/* --- App shell refreshed for the new portfolio --- */
+/* =========================================================
+   Structure générale du portfolio — sans styles de navbar
+   ========================================================= */
+
 .shell {
   position: relative;
   z-index: 1;
@@ -23,92 +26,6 @@
 }
 .skip-link:focus { transform: none; }
 
-/* --- BARRE DU HAUT --- */
-.topbar {
-  position: relative;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0 var(--gutter);
-  border-bottom: 1px solid rgba(164, 187, 241, .09);
-  background: rgba(8, 15, 32, .96);
-}
-
-.brand { display: flex; align-items: baseline; gap: 0.6rem; flex: none; }
-
-.brand-logo {
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(207, 218, 255, .38);
-  border-radius: 50%;
-  object-fit: contain;
-  padding: 4px;
-}
-
-.brand-name { 
-  font-size: 0.74rem; 
-  font-weight: 500; 
-  letter-spacing: -0.01em; 
-  color: #eef2ff; 
-}
-
-.menu {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0 auto;
-  padding: 0.3rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  box-shadow: none;
-}
-
-.menu-link {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  padding: 0.45rem 0.65rem;
-  border-radius: 999px;
-  font-size: 11px;
-  color: #98a4bb;
-  transition: color 0.3s, background 0.3s;
-}
-
-.menu-link:hover { color: #fff; background: transparent; }
-.menu-link.active { color: #fff; background: transparent; }
-.menu-link.active::after {
-  content: '';
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 1px;
-  height: 1px;
-  background: #ee91c2;
-}
-
-.topbar-actions { margin-left: 0; }
-
-.topbar-cv {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex: none;
-  padding: 9px 15px;
-  border: 0;
-  border-radius: 5px;
-  background: #b89ac2;
-  color: #11182b;
-  font-weight: 700;
-  transition: background 0.3s, color 0.3s;
-}
-.topbar-cv:hover { background: #e48db9; color: #11182b; }
-
-.burger { display: none; }
-
-/* --- SCÈNE --- */
 .stage {
   position: relative;
   min-height: 0;
@@ -118,76 +35,4 @@
   background: #080f20;
 }
 
-/* --- BARRE DU BAS --- */
 .bottombar { display: none; }
-
-/* --- MENU MOBILE --- */
-@media (max-width: 1080px) {
-  .brand-name { display: none; }
-  .menu-link { padding: 0.5rem 0.7rem; }
-  .menu-index { display: none; }
-}
-
-@media (max-width: 860px) {
-  .topbar { padding: 0 20px; }
-  .topbar-actions { margin-left: auto; }
-
-  .burger {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-    width: 42px;
-    height: 42px;
-    margin-left: auto;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
-    align-items: center;
-    z-index: 2;
-  }
-  .burger span { width: 16px; height: 1.5px; background: var(--text); transition: transform 0.4s var(--ease); }
-  .menu-open .burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
-  .menu-open .burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-
-  .menu {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.2rem;
-    margin: 0;
-    padding: var(--topbar-h) var(--gutter) 2rem;
-    border: 0;
-    border-radius: 0;
-    background: var(--bg);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s var(--ease), visibility 0.4s;
-  }
-  .menu-open .menu { opacity: 1; visibility: visible; }
-
-  .menu-link {
-    font-size: clamp(1.6rem, 6.5vh, 2.6rem);
-    font-weight: 500;
-    letter-spacing: -0.04em;
-    color: var(--text);
-    padding: 0.1rem 0;
-    background: none !important;
-    line-height: 1.15;
-  }
-  .menu-index { display: inline; font-size: 0.7rem; letter-spacing: 0; }
-  .menu-link.active { color: var(--accent); }
-
-  .menu-cv-mobile {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-    padding: 0.7rem 1.1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    font-size: 0.85rem;
-  }
-}

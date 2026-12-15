@@ -7,7 +7,8 @@ import { ArrowDownToLine } from 'lucide-react';
 const PUBLIC_NAV = [
   { path: '/', label: 'Home' },
   { path: '/services', label: 'Services' },
-  { path: '/projets', label: 'Portfolio' },
+  { path: '/projets', label: 'Réalisations' },
+  { path: '/blog', label: 'Blog' },
   { path: '/profil', label: 'About' },
   { path: '/contact', label: 'Contact' },
 ];

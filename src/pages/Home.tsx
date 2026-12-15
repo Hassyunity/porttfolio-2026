@@ -2,9 +2,40 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Linkedin, Github, Instagram } from 'lucide-react';
 import '../assets/styles/Home.css';
+import '../assets/styles/PanoViewer.css';
 import myPhoto from '../assets/images/pdp2.png';
-import rubylogo from '../assets/images/logos/ruby.png';
-import { PROJECTS, SERVICES } from '../data/portfolio';
+import rubyLogo from "../assets/images/logos/ruby.png";
+import react from "../assets/images/skills/react.png";
+import vps from "../assets/images/skills/vps.png";
+import postgres from "../assets/images/skills/PostgreSQL.png";
+import ci from "../assets/images/skills/CICD.png";
+import node from "../assets/images/skills/Node.png";
+import make from "../assets/images/skills/auto.png";
+import docker from "../assets/images/skills/docker.png";
+import app from "../assets/images/skills/app.jpeg";
+import ia from "../assets/images/skills/ia.png";
+import panoImg from '../assets/images/virtuel.jpg'; // photo équirectangulaire 2:1
+import PanoViewer from '../components/PanoViewer';
+import { PROJECTS, SERVICES, formatPrice, } from '../data/portfolio';
+
+type Skill = {
+  name: string;
+  category: string;
+  logo: string;
+};
+
+const skills: Skill[] = [
+  { name: 'Ruby on Rails', category: 'Backend', logo: rubyLogo },
+  { name: 'React', category: 'Interface', logo: react },
+  { name: 'VPS', category: 'Infrastructure', logo: vps },
+  { name: 'PostgreSQL', category: 'Base de données', logo: postgres },
+  { name: 'CI / CD', category: 'Déploiement', logo: ci },
+  { name: 'Node.js', category: 'Backend', logo: node },
+  { name: 'n8n / Make', category: 'Automatisation', logo: make },
+  { name: 'Docker', category: 'Conteneurs', logo: docker },
+  { name: 'Google Apps Script', category: 'Automatisation', logo: app },
+  { name: 'Intelligence artificielle', category: 'IA & agents', logo: ia },
+];
 
 const education = [
   ['2020-2023', 'Bacc +3', 'Diplôme de Licence en développement informatique']
@@ -48,15 +79,14 @@ const Home = () => {
   <div className="portfolio-home">
     <section className="hero-section" id="home">
       <div className="hero-copy rise">
-        <p className="hero-name">Ja suis Hassy Tsihoarana</p>
         <h1>
-          <span className="ruby-title"><img className="ruby-logo" src={rubylogo} alt="Ruby on Rails" />Ruby on Rails</span>
+          <span className="ruby-title"><img className="ruby-logo" src={rubyLogo} alt="Ruby on Rails" />Developpeur Ruby on Rails</span>
           <br />&amp; d&apos;automatisation
         </h1>
-        <p className="hero-lead"> Passionné par le développement web et l'automatisation des systèmes, je transforme les idées en solutions numériques innovantes. Je conçois et développe des applications web, des plateformes digitales et des systèmes automatisés pour simplifier les processus, améliorer les performances et répondre aux besoins des entreprises..</p>
-        <a className="primary-cta" href="mailto:hassy.kafecode-360.com">Download CV <ArrowUpRight size={14} /></a>
+        <p className="hero-lead"> Passionné par le développement web et l'automatisation des systèmes, je transforme les idées en solutions numériques innovantes. Je conçois et développe des applications web, des plateformes digitales et des systèmes automatisés pour simplifier les processus, améliorer les performances et répondre aux besoins des entreprises.</p>
+        <a className="primary-cta" href="mailto:hassy@kafecode-360.com">Download CV <ArrowUpRight size={14} /></a>
         <div className="hero-socials">
-          <a href="https://linkedin.com" aria-label="LinkedIn"><Linkedin size={14} /></a>
+          <a href="https://www.linkedin.com/in/tsihoarana-hassy-b8349020b/s" aria-label="LinkedIn"><Linkedin size={14} /></a>
           <a href="https://github.com" aria-label="GitHub"><Github size={14} /></a>
           <a href="https://instagram.com" aria-label="Instagram"><Instagram size={14} /></a>
         </div>
@@ -79,7 +109,7 @@ const Home = () => {
       </div>
     </section>
 
-    <section className="showcase-section" id="services">
+    <section className="showcase-section section-light" id="services">
       <div className="section-heading">
         <p className="section-kicker">What I do</p>
         <h2>My Services</h2>
@@ -87,7 +117,15 @@ const Home = () => {
       </div>
       <div className="service-grid">
         {SERVICES.map((service, index) => {
-          const cheapest = Math.min(...service.plans.filter(plan => !plan.subscription).map(plan => plan.price));
+          const mainPlans = service.plans.filter(plan => !plan.subscription);
+          const pricedPlans = mainPlans.filter(plan => plan.price !== null);
+          const cheapest = pricedPlans.length
+            ? Math.min(...pricedPlans.map(plan => plan.price as number))
+            : null;
+          const priceText = cheapest !== null
+            ? `À partir de ${formatPrice({ price: cheapest })}`
+            : formatPrice(mainPlans[0] ?? { price: null });
+          const is360 = /360/.test(service.name);
           return (
             <article className="service-card" key={service.name}>
               <div className="card-top">
@@ -95,16 +133,27 @@ const Home = () => {
                 <ArrowUpRight size={18} />
               </div>
               <p>{service.tagline}</p>
-              <img className="service-card-image" src={service.image} alt={service.name} />
-              <span className="service-card-detail">À partir de {new Intl.NumberFormat('fr-FR').format(cheapest).replace(/[\u202f\u00a0]/g, ' ')} Ar</span>
-              <Link className="service-card-link" to="/contact">Demander une estimation <ArrowUpRight size={14} /></Link>
+
+              {is360 ? (
+                <div className="service-card-image service-card-pano">
+                  <PanoViewer src={panoImg} height="100%" />
+                  <span className="pano-hint">360° · glissez ou scrollez</span>
+                </div>
+              ) : (
+                <img className="service-card-image" src={service.image} alt={service.name} />
+              )}
+
+              <span className="service-card-detail">{priceText}</span>
+              <Link className="service-card-link" to="/contact">
+                Demander une estimation <ArrowUpRight size={14} />
+              </Link>
             </article>
           );
         })}
       </div>
     </section>
 
-    <section className="showcase-section work-section" id="work">
+    <section className="showcase-section work-section section-dark" id="work">
       <div className="section-heading">
         <p className="section-kicker">Selected work</p>
         <h2>Mes Réalisations</h2>
@@ -168,20 +217,25 @@ const Home = () => {
       </div>
     </section>
 
-    <section className="showcase-section skills-section" id="skills">
+    <section className="showcase-section skills-section section-light" id="skills">
       <div className="section-heading">
-        <p className="section-kicker">Tools & craft</p>
+        <p className="section-kicker">Compétences & technologies</p>
         <h2>Mes compétences</h2>
-        <p>Maîtrisant des technologies telles que Ruby on Rails, React, JavaScript et PostgreSQL, je transforme les idées en solutions numériques performantes, innovantes et adaptées aux besoins des utilisateurs.</p>
+        <p>
+          Les outils que je mobilise pour concevoir, automatiser et déployer des produits numériques fiables.
+        </p>
       </div>
       <div className="skills-grid">
-        {[['Ruby', 'r'], ['React', 'Xd'], ['VPS', 'Xd'], ['PostgreSQL', 'Xd'], ['CI/CD', 'Xd'], ['Node.js', 'Xd'], ['n8n / Make', 'Xd'], ['Docker', 'Ai'], ['AI', 'Ai']].map(([name, mark]) => (
-          <div className="skill" key={name}><div className="skill-mark"><span>{mark}</span></div><strong>{name}</strong></div>
+        {skills.map(({ name, logo, category }) => (
+          <div className="skill" key={name}>
+            <span className="skill-mark"><img src={logo} alt="" aria-hidden="true" loading="lazy" /></span>
+            <span className="skill-copy"><strong>{name}</strong><small>{category}</small></span>
+          </div>
         ))}
       </div>
     </section>
 
-    <section className="showcase-section timeline-section">
+    <section className="showcase-section timeline-section section-dark">
       <div className="timeline-column">
         <h2>Education</h2>
         {education.map(([year, title, text]) => (

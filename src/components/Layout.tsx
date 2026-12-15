@@ -1,13 +1,8 @@
 import React, { useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowDownToLine } from 'lucide-react';
-import '../assets/styles/Layout.css';
-// Styles de la navbar : l'ordre compte, NavResponsive en dernier.
-// Si ces trois fichiers sont déjà importés ailleurs (main.tsx, global.css), supprimez ces lignes.
-import '../assets/styles/Layout.css';
-import '../assets/styles/NavAttract.css';
-import '../assets/styles/NavResponsive.css';
 import cvPath from '../assets/fichier/cv_fr.pdf';
+import '../assets/styles/Layout.css';
 import logo from '../assets/images/logo.png';
 import { PAGES } from '../data/portfolio';
 import MobileNav from './MobileNav';
@@ -17,8 +12,9 @@ const CV_NAME = 'CV_Hassy_Tsihoarana.pdf';
 const PUBLIC_NAV = [
   { path: '/', label: 'Home' },
   { path: '/services', label: 'Services' },
-  { path: '/projets', label: 'Portfolio' },
-  { path: '/profil', label: 'About' },
+  { path: '/projets', label: 'Réalisations' },
+  { path: '/blog', label: 'Blog' },
+  { path: '/profil', label: 'A propos' },
   { path: '/contact', label: 'Contact' },
 ];
 

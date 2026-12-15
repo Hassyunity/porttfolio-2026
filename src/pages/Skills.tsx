@@ -3,9 +3,10 @@ import { createPortal } from 'react-dom';
 import { ArrowRight, Check, Compass, Layers, Mail, MessageCircle, RefreshCw, Sparkles, X } from 'lucide-react';
 import '../assets/styles/Skills.css';
 import { EMAIL, SERVICES, WHATSAPP_NUMBER } from '../data/portfolio';
+import virtuel360 from '../assets/images/virtuel-360.webp';
 
-const formatPrice = (n: number) =>
-  `${new Intl.NumberFormat('fr-FR').format(n).replace(/[\u202f\u00a0]/g, ' ')} Ar`;
+const formatPrice = (n: number | null) =>
+  n === null ? 'Sur devis' : `${new Intl.NumberFormat('fr-FR').format(n).replace(/[\u202f\u00a0]/g, ' ')} Ar`;
 
 const useCountUp = (target: number, duration = 600) => {
   const [value, setValue] = useState(target);
@@ -183,7 +184,18 @@ const Skills: React.FC = () => {
 
         <div className="svc-main" key={current.name}>
           <aside className="svc-hero">
-            <img className="svc-hero-art" src={current.image} alt="" aria-hidden="true" />
+            {current.name.includes('360°') ? (
+              <div className="svc-hero-360" onMouseMove={pan}>
+                <div className="svc-hero-360-track">
+                  <img src={virtuel360} alt="" aria-hidden="true" />
+                </div>
+                <span className="svc-hero-360-badge">360°</span>
+                <span className="svc-hero-360-hint">Explorez la visite</span>
+                <span className="svc-hero-360-compass" aria-hidden="true"><Compass size={17} /></span>
+              </div>
+            ) : (
+              <img className="svc-hero-art" src={current.image} alt="" aria-hidden="true" />
+            )}
             <div className="svc-hero-content">
               <p className="svc-kicker">SERVICE {String(SERVICES.indexOf(current) + 1).padStart(2, '0')}</p>
               <h2>{current.name}</h2>
@@ -325,15 +337,21 @@ const Skills: React.FC = () => {
         {SERVICES.map(({ name, tagline, image, plans }, i) => {
           const from = Math.min(...plans.filter(p => !p.subscription).map(p => p.price));
           const isVitrine = name === 'Site vitrine';
+          const is360 = name.includes('360°');
+          const cardTitle = isVitrine
+            ? 'Site Web Vitrine'
+            : is360
+              ? 'Captation & Montage 360°'
+              : 'Site Web Dynamique';
           return (
             <button
               key={name}
               type="button"
               aria-haspopup="dialog"
-              className={`service-card service-card-${i + 1} rise`}
+              className={`service-card service-card-${i + 1} rise ${is360 ? 'service-card-360' : ''}`}
               style={{ '--d': 1 + i } as React.CSSProperties}
               onClick={() => openOffer(name)}
-              onMouseMove={spotlight}
+              onMouseMove={e => { spotlight(e); if (is360) pan(e); }}
               onMouseLeave={resetTilt}
             >
               <span className="service-card-frame" aria-hidden="true" />
@@ -351,18 +369,35 @@ const Skills: React.FC = () => {
                 </div>
 
                 <div className="service-card-heading">
-                  <span className="service-card-title">Création de</span>
-                  <strong>{isVitrine ? 'Site Web Vitrine' : 'Site Web Dynamique'}</strong>
+                  <span className="service-card-title">{is360 ? 'Expérience immersive' : 'Création de'}</span>
+                  <strong>{cardTitle}</strong>
                 </div>
 
                 <p className="service-tagline">{tagline}</p>
 
-                <img
-                  className="service-card-image"
-                  src={image}
-                  alt={isVitrine ? 'Site vitrine' : 'Site web dynamique'}
-                  aria-hidden="true"
-                />
+                {is360 ? (
+                  <div className="service-360-preview" aria-label="Aperçu animé d'une visite virtuelle 360°">
+                    <div className="service-360-track">
+                      <img src={virtuel360} alt="" aria-hidden="true" />
+                      <span className="service-360-room service-360-room-a" />
+                      <span className="service-360-room service-360-room-b" />
+                      <span className="service-360-room service-360-room-c" />
+                    </div>
+                    <span className="service-360-vignette" aria-hidden="true" />
+                    <span className="service-360-badge">360°</span>
+                    <span className="service-360-point service-360-point-a" />
+                    <span className="service-360-point service-360-point-b" />
+                    <span className="service-360-point service-360-point-c" />
+                    <span className="service-360-hint">Déplacez-vous dans la visite</span>
+                  </div>
+                ) : (
+                  <img
+                    className="service-card-image"
+                    src={image}
+                    alt={isVitrine ? 'Site vitrine' : 'Site web dynamique'}
+                    aria-hidden="true"
+                  />
+                )}
 
                 <div className="service-card-foot">
                   <span className="service-price-tag"><span className="service-price-icon">◆</span>
