@@ -61,6 +61,7 @@
 @media (max-width: 1024px) {
 
   .topbar .nav-desktop-links { display: none; }
+  .topbar .topbar-updated { display: none; }
 
   /* Barre : marque à gauche, actions collées à l'extrême droite.
      On force un flex simple pour ignorer une grille éventuelle de Layout.css. */

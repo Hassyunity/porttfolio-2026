@@ -57,6 +57,9 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <img className="brand-logo" src={logo} alt="" aria-hidden="true" decoding="async" draggable={false} />
           <span className="brand-name">Hassy Tsihoarana</span>
         </Link>
+        <span className="topbar-updated">
+          Mis à jour le <time dateTime="2026-12-15">15 décembre 2026</time>
+        </span>
 
         {/* Liens horizontaux : masqués sous 1024px, le tiroir MobileNav prend le relais */}
         {/* Navigation publique : uniquement les sections du nouveau portfolio. */}

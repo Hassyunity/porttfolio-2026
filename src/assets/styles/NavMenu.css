@@ -46,6 +46,25 @@
   color: #eef2ff;
 }
 
+.topbar-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  flex: none;
+  padding: .38rem .62rem;
+  border: 1px solid rgba(207, 218, 255, .12);
+  border-radius: 999px;
+  color: rgba(226, 234, 248, .58);
+  font-size: .62rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.topbar-updated time {
+  color: #c9d6f4;
+  font-weight: 600;
+}
+
 .topbar-actions {
   display: flex;
   align-items: center;

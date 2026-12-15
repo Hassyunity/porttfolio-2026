@@ -75,7 +75,10 @@ const Skills: React.FC = () => {
     visiblePlans.find(p => p.popular) ??
     visiblePlans[0] ?? current.plans[0];
   const selectedAddons = offerMode === 'abonnement' ? [] : current.addons.filter(addon => !!addonsByOffer[current.name]?.[addon.name]);
-  const total = plan.price + selectedAddons.reduce((sum, addon) => sum + addon.price, 0);
+
+  // Une formule "Sur devis" a un prix null : on l'affiche en texte et on ne calcule pas de total.
+  const isQuote = plan.price === null;
+  const total = (plan.price ?? 0) + selectedAddons.reduce((sum, addon) => sum + (addon.price ?? 0), 0);
   const animatedTotal = useCountUp(total);
   const perMonth = plan.subscription ? ' / mois' : '';
 
@@ -125,7 +128,7 @@ const Skills: React.FC = () => {
     : '';
   const message =
     `Bonjour Hassy, l’offre « ${current.name} » (formule ${plan.name}${selectedLabel}) m’intéresse. ` +
-    `Estimation : ${plan.priceFrom ? 'à partir de ' : ''}${formatPrice(total)}${perMonth}. Pouvons-nous en discuter ?`;
+    `Estimation : ${plan.priceFrom && !isQuote ? 'à partir de ' : ''}${formatPrice(isQuote ? null : total)}${isQuote ? '' : perMonth}. Pouvons-nous en discuter ?`;
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   const mailLink = `mailto:${EMAIL}?subject=${encodeURIComponent(`Projet ${current.name}`)}&body=${encodeURIComponent(message)}`;
 
@@ -230,7 +233,7 @@ const Skills: React.FC = () => {
                       {(p.badge || p.popular) && <span className={`svc-badge ${p.popular ? '' : 'is-soft'}`}>{p.badge ?? 'Recommandé'}</span>}
                       <span className="svc-plan-check"><Check size={14} strokeWidth={2.6} /></span>
                       <span className="svc-plan-name">{p.name}</span>
-                      <strong className="svc-plan-price">{p.priceFrom && <small>À partir de</small>}<span>{formatPrice(p.price)}</span>{p.subscription && <em>/ mois</em>}</strong>
+                      <strong className="svc-plan-price">{p.priceFrom && p.price !== null && <small>À partir de</small>}<span>{formatPrice(p.price)}</span>{p.subscription && p.price !== null && <em>/ mois</em>}</strong>
                       <span className="svc-plan-desc">{p.description}</span>
                       <ul>
                         {p.items.map(item => <li key={item}><Check size={13} strokeWidth={2.2} /> {item}</li>)}
@@ -271,7 +274,7 @@ const Skills: React.FC = () => {
                           <b>{addon.name}</b>
                           <span>{addon.description}</span>
                         </span>
-                        <span className="svc-tour-price">+ {formatPrice(addon.price)}</span>
+                        <span className="svc-tour-price">{addon.price === null ? formatPrice(null) : `+ ${formatPrice(addon.price)}`}</span>
                         <span className="svc-switch-ui" aria-hidden="true"><span /></span>
                       </button>
                     );
@@ -306,7 +309,11 @@ const Skills: React.FC = () => {
         <footer className="svc-bar">
           <div className="svc-total">
             <span>Estimation · {plan.name}{selectedAddons.length ? ` + ${selectedAddons.map(addon => addon.name).join(' + ')}` : ''}</span>
-            <strong>{plan.priceFrom && <small>À partir de </small>}{formatPrice(animatedTotal)}{plan.subscription && <small> / mois</small>}</strong>
+            <strong>
+              {plan.priceFrom && !isQuote && <small>À partir de </small>}
+              {formatPrice(isQuote ? null : animatedTotal)}
+              {plan.subscription && !isQuote && <small> / mois</small>}
+            </strong>
           </div>
           <div className="svc-cta">
             <a className="svc-btn svc-btn-main" href={whatsappLink} target="_blank" rel="noreferrer">
@@ -335,7 +342,10 @@ const Skills: React.FC = () => {
 
       <div className="services-grid">
         {SERVICES.map(({ name, tagline, image, plans }, i) => {
-          const from = Math.min(...plans.filter(p => !p.subscription).map(p => p.price));
+          const prices = plans
+            .filter(p => !p.subscription && p.price !== null)
+            .map(p => p.price as number);
+          const from = prices.length ? Math.min(...prices) : null;
           const isVitrine = name === 'Site vitrine';
           const is360 = name.includes('360°');
           const cardTitle = isVitrine
@@ -401,7 +411,10 @@ const Skills: React.FC = () => {
 
                 <div className="service-card-foot">
                   <span className="service-price-tag"><span className="service-price-icon">◆</span>
-                    <span>À partir de<strong>{formatPrice(from)}</strong></span>
+                    <span>
+                      {from !== null && 'À partir de'}
+                      <strong>{formatPrice(from)}</strong>
+                    </span>
                   </span>
                   <span className="service-open">Voir les formules <ArrowRight size={17} strokeWidth={2} /></span>
                 </div>
