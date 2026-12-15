@@ -786,6 +786,30 @@
   .portfolio-home > .section-light.skills-section .skill strong { font-size: 12px; }
 }
 
+.portfolio-home .hero-socials a[aria-label^="WhatsApp"],
+.portfolio-home .footer-socials a[aria-label^="WhatsApp"] {
+  width: 42px;
+  height: 42px;
+  margin-left: 5px;
+  border: 1px solid #25d366;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, .26);
+}
+.portfolio-home .hero-socials a[aria-label^="WhatsApp"] svg,
+.portfolio-home .footer-socials a[aria-label^="WhatsApp"] svg {
+  width: 23px;
+  height: 23px;
+}
+.portfolio-home .hero-socials a[aria-label^="WhatsApp"]:hover,
+.portfolio-home .footer-socials a[aria-label^="WhatsApp"]:hover {
+  border-color: #1ebe5d;
+  background: #1ebe5d;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, .36);
+}
+
 .portfolio-home {
   --ink: #091426;
   --panel: rgba(28, 43, 74, 0.72);

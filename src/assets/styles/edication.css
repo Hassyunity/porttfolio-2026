@@ -1,0 +1,109 @@
+/* Education & experience — editorial timeline */
+.portfolio-home > .timeline-section {
+  --timeline-accent: #f18cc7;
+  --timeline-muted: #aab6cb;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  max-width: none;
+  padding: clamp(64px, 8vw, 104px) max(24px, calc((100vw - 1180px) / 2));
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(142, 179, 255, .09), transparent 38%),
+    radial-gradient(ellipse at 90% 100%, rgba(241, 140, 199, .08), transparent 38%),
+    #080f20;
+}
+
+.portfolio-home > .timeline-section .timeline-column {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.portfolio-home > .timeline-section .timeline-column h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  color: #f4f6fc;
+  font-size: clamp(23px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  text-align: left;
+}
+
+.portfolio-home > .timeline-section .timeline-column h2::before {
+  content: '';
+  width: 4px;
+  height: 25px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #f18cc7, #8eb3ff);
+}
+
+.portfolio-home > .timeline-section .timeline-card {
+  position: relative;
+  min-height: 0;
+  margin: 0 0 14px;
+  padding: clamp(20px, 2.5vw, 28px);
+  overflow: hidden;
+  border: 1px solid rgba(184, 204, 255, .13);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(24, 37, 63, .94), rgba(17, 27, 47, .94));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 14px 34px rgba(0, 0, 0, .14);
+  text-align: left;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.portfolio-home > .timeline-section .timeline-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(241, 140, 199, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 40px rgba(0, 0, 0, .22);
+}
+
+.portfolio-home > .timeline-section .timeline-card strong {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+  border: 1px solid rgba(241, 140, 199, .24);
+  border-radius: 999px;
+  background: rgba(241, 140, 199, .09);
+  color: #ff9bd1;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  line-height: 1.35;
+}
+
+.portfolio-home > .timeline-section .timeline-card h3 {
+  margin: 0 0 9px;
+  color: #f3f5fb;
+  font-size: clamp(15px, 1.3vw, 17px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.portfolio-home > .timeline-section .timeline-card p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--timeline-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+@media (max-width: 760px) {
+  .portfolio-home > .timeline-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 58px 20px 64px;
+  }
+  .portfolio-home > .timeline-section .timeline-column h2 { margin-bottom: 18px; }
+  .portfolio-home > .timeline-section .timeline-card { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-home > .timeline-section .timeline-card { transition: none; }
+  .portfolio-home > .timeline-section .timeline-card:hover { transform: none; }
+}
