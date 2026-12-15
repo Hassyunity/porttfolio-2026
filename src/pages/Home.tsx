@@ -91,7 +91,7 @@ const Home = () => {
           <br />&amp; d&apos;automatisation
         </h1>
         <p className="hero-lead"> Passionné par le développement web et l'automatisation des systèmes, je transforme les idées en solutions numériques innovantes. Je conçois et développe des applications web, des plateformes digitales et des systèmes automatisés pour simplifier les processus, améliorer les performances et répondre aux besoins des entreprises.</p>
-        <a className="primary-cta" href="mailto:hassy@kafecode-360.com">Download CV <ArrowUpRight size={14} /></a>
+        <a className="primary-cta" href="mailto:hassy.tsihoarana@gmail.com">Envoyer un mail <ArrowUpRight size={14} /></a>
         <div className="hero-socials">
           <a href="https://www.linkedin.com/in/tsihoarana-hassy-b8349020b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={14} /></a>
           <a href="https://github.com/Hassyunity" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={14} /></a>
