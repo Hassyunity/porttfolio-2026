@@ -69,12 +69,12 @@ ul, ol { list-style: none; }
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-colo: #AC2A31 transparent;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: #AC2A31 transparent;
 }
 
 *::-webkit-scrollbar {
@@ -197,6 +197,25 @@ html {
 
 .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); color: #fff; }
 .btn-primary:hover { filter: brightness(1.06); transform: translateY(-2px); }
+
+/* Les zones défilantes gardent l'accent Ruby sur les écrans mobiles. */
+@media (max-width: 1024px) {
+  html,
+  body,
+  * {
+    scrollbar-color: #d72f35 rgba(215, 47, 53, .12);
+  }
+  *::-webkit-scrollbar-track {
+    background: rgba(215, 47, 53, .1);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ed555b, #b91f27);
+    border-color: rgba(255, 255, 255, .08);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff7277, #d72f35);
+  }
+}
 
 .btn-ghost { color: var(--text); border-color: var(--line-strong); }
 .btn-ghost:hover { border-color: var(--secondary); background: var(--bg-elevated); transform: translateY(-2px); }
